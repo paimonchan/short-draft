@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-18 14:12",
+ "generated": "2026-11-28 11:19",
  "repo": "paimonchan/short-draft",
- "count": 19,
- "beats": 109,
- "camera_beats": 49,
- "words": 1709,
- "hooks": 5,
+ "count": 20,
+ "beats": 115,
+ "camera_beats": 53,
+ "words": 1919,
+ "hooks": 6,
  "statuses": {
-  "draft": 0,
+  "draft": 1,
   "ongoing": 2,
   "done": 17
  },
@@ -40,6 +40,7 @@
   "merpati",
   "mobil",
   "pasir",
+  "pintu",
   "sandal",
   "senam",
   "sikat-gigi",
@@ -49,6 +50,146 @@
   "ular"
  ],
  "entries": [
+  {
+   "slug": "sirin-smol-pintu",
+   "title": "Sirin smol and pintu",
+   "status": "draft",
+   "status_raw": "draft",
+   "date": "2026-11-15",
+   "updated": "2026-11-15",
+   "series": "Cha Sirin smol",
+   "lane": "",
+   "format": "9:16",
+   "duration": 15,
+   "setting": "Rumah Sirin (lorong depan pintu, lantai kayu)",
+   "characters": [
+    "Cha Sirin"
+   ],
+   "tags": [
+    "sirin",
+    "smol",
+    "komedi",
+    "pintu"
+   ],
+   "logline": "Pintunya ditutup sekali pakai pinggul di tengah langkah sampai mengunci; setelah itu pintunya menganga lagi dan Sirin cuma melirik tanpa melambat.",
+   "source": "agent (riset hook 2026-11-15 + aturan: docs/aturan-produksi.md)",
+   "hook": "Frame 1: dia berjalan menjauh dari pintu yang terbuka lebar, dan cahaya dari luar memanjang di lantai kayu sampai ke tumitnya - pertanyaan: ditutup nggak?",
+   "has_hook": true,
+   "hook_signals": {
+    "frame1": true,
+    "question": true,
+    "motion": true
+   },
+   "hook_score": 3,
+   "beats": [
+    {
+     "n": 1,
+     "text": "POV sudah ada di atas dan sedikit di depan sirin sejak frame pertama: kamera adalah orang yang lebih tinggi yang berjalan MUNDUR di depannya, menunduk sekitar lima puluh derajat; sirin berjalan menjauh dari pintu yang terbuka lebar di belakangnya, cahaya dari luar memanjang di lantai kayu sampai ke tumitnya, kedua lengannya mengayun, muka bodohnya malas, ahoge-nya lurus",
+     "camera": true,
+     "words": 57
+    },
+    {
+     "n": 2,
+     "text": "sirinya melangkah tiga langkah lagi, lalu menurunkan satu langkah kecil mundur supaya pinggul kanannya sejajar dengan bibir pintu; kakinya tetap menapak, cahaya di lantai menyempit jadi setengah",
+     "camera": false,
+     "words": 27
+    },
+    {
+     "n": 3,
+     "text": "sirin mendorong daun pintunya sekali dengan pinggul kanannya, pintunya menutup cepat dan mengunci dengan satu bunyi klik, jaketnya berayun karena hentakan dan ahoge-nya memantul",
+     "camera": false,
+     "words": 24
+    },
+    {
+     "n": 4,
+     "text": "sirin memutar badannya kembali ke depan di atas satu langkah kecil, mukanya kembali ke lensa, kedua lengannya mengayun lagi, dan kamera terus mundur mengikutinya",
+     "camera": true,
+     "words": 24
+    },
+    {
+     "n": 5,
+     "text": "dua langkah kemudian pintunya nyangkut lalu menganga lagi sekitar sepuluh senti dan cahaya masuk lagi lewat celahnya; sirin menoleh ke belakang lewat bahu kanannya tanpa melambat, rambutnya menyapu bahu, satu kedipan pelan, mukanya balik ke POV",
+     "camera": true,
+     "words": 36
+    },
+    {
+     "n": 6,
+     "text": "dagunya terangkat ke POV, dia memberi satu angkat bahu kecil di antara dua langkah yang membuat ahoge-nya memantul, lalu meneruskan jalannya dengan langkah dan muka yang persis sama seperti frame pertama; pintunya tetap menganga dan kamera masih bergerak mundur sampai frame terakhir",
+     "camera": true,
+     "words": 42
+    }
+   ],
+   "beats_count": 6,
+   "camera_beats": 4,
+   "words": 210,
+   "preview": "POV sudah ada di atas dan sedikit di depan sirin sejak frame pertama: kamera adalah orang yang lebih tinggi yang berjalan MUNDUR di depannya, menunduk sekitar lima puluh derajat; s",
+   "has_notes": true,
+   "has_frontmatter": true,
+   "ready": 7,
+   "ready_total": 8,
+   "checks": [
+    {
+     "id": "title",
+     "label": "Judul terisi",
+     "note": "judul yang muncul di papan",
+     "ok": true,
+     "value": "Sirin smol and pintu"
+    },
+    {
+     "id": "status",
+     "label": "Status valid",
+     "note": "draft / ongoing / done",
+     "ok": true,
+     "value": "draft"
+    },
+    {
+     "id": "beats",
+     "label": "Minimal 3 beat",
+     "note": "satu beat ≈ satu aksi di depan kamera",
+     "ok": true,
+     "value": 6
+    },
+    {
+     "id": "camera",
+     "label": "Ada arahan kamera/POV",
+     "note": "biar bisa dipetakan jadi shot",
+     "ok": true,
+     "value": 4
+    },
+    {
+     "id": "setting",
+     "label": "Setting terisi",
+     "note": "tempat kejadian",
+     "ok": true,
+     "value": "Rumah Sirin (lorong depan pintu, lantai kayu)"
+    },
+    {
+     "id": "tags",
+     "label": "Minimal 1 tag",
+     "note": "buat filter di papan",
+     "ok": true,
+     "value": 4
+    },
+    {
+     "id": "format",
+     "label": "Format terisi",
+     "note": "9:16 buat shorts, 16:9 buat biasa",
+     "ok": true,
+     "value": "9:16"
+    },
+    {
+     "id": "lane",
+     "label": "Lane produksi",
+     "note": "nama lane di repo produksi, kalau ada",
+     "ok": false,
+     "value": "-"
+    }
+   ],
+   "path": "drafts/sirin-smol-pintu/draft.md",
+   "notes_path": "drafts/sirin-smol-pintu/notes.md",
+   "data": "data/sirin-smol-pintu.json",
+   "url": "https://github.com/paimonchan/short-draft/blob/main/drafts/sirin-smol-pintu/draft.md"
+  },
   {
    "slug": "sirin-smol-apel",
    "title": "Sirin smol and apel",
