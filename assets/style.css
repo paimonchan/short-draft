@@ -750,8 +750,8 @@ main { padding: 26px 0 100px; }
 /* ---- kepala papan: judul serif, angka serif (kontras tipe = rasa editorial) ---- */
 
 .board-head { align-items: flex-start; gap: 22px; margin-bottom: 20px; }
-.board-head h1 { font-family: var(--serif); font-size: 31px; font-weight: 600; letter-spacing: -.025em; }
-.board-head .stat b { font-family: var(--serif); font-weight: 600; }
+.board-head h1 { font-size: 30px; letter-spacing: -.025em; }
+.board-head .stat b { font-size: 19px; font-weight: 650; }
 
 /* ---- baris filter: nempel + tembus pandang, jadi kendali tetap dalam jangkauan ---- */
 
@@ -769,30 +769,39 @@ main { padding: 26px 0 100px; }
 .art .disc {
   position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%;
   right: -10%; top: -18%;
-  background: linear-gradient(158deg, color-mix(in srgb, var(--pa) 88%, #fff 10%) 0%, color-mix(in srgb, var(--pa) 30%, var(--pb)) 100%);
-  opacity: .34; mix-blend-mode: screen;
+  background: #fff;
+  opacity: .1; mix-blend-mode: soft-light;
 }
 .art .horizon {
   position: absolute; left: 0; right: 0; top: 64%; height: 1px;
-  background: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .1);
 }
 .art .idx {
   position: absolute; left: 13px; top: 10px; z-index: 2;
   font: 600 var(--fs-1)/1 var(--mono); letter-spacing: .1em;
-  color: rgba(255, 255, 255, .72); text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+  color: var(--muted);
 }
 .art .fmt2 {
   position: absolute; right: 11px; bottom: 10px; z-index: 2;
   font: 500 var(--fs-1)/1 var(--mono); letter-spacing: .06em;
   color: rgba(255, 255, 255, .62);
 }
+
+/* poster di halaman draf: ukuran tetap, art-nya mengisi kotak */
+.dh-art { position: relative; width: 150px; height: 212px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.dh-art .art { position: absolute; inset: 0; }
+.dh-art .mono { font-size: 26px; }
+@media (max-width: 720px) {
+  .dh-art { width: 100%; height: 128px; }
+  .dh-art .mono { font-size: 20px; }
+}
 /* wordmark: kata pembeda judul jadi tanda di poster (TISU, PINTU, APEL) */
 .art .word {
   position: absolute; left: 13px; bottom: 9px; z-index: 2;
-  font: 800 22px/1 var(--serif); letter-spacing: .02em; text-transform: uppercase;
-  color: #fff; text-shadow: 0 3px 18px rgba(0, 0, 0, .66);
+  font: 600 17px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-2);
 }
-.art .frame { position: absolute; inset: 7px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 5px; }
+.art .frame { position: absolute; inset: 9px; border: 1px solid var(--line-2); border-radius: 5px; }
 
 /* variasi komposisi per poster (dari hash slug), biar kisi nggak monoton */
 .art.v1 .disc { right: auto; top: auto; left: -12%; bottom: -26%; }
@@ -806,7 +815,7 @@ main { padding: 26px 0 100px; }
 .art.v3 .horizon { top: 78%; }
 .art.v3 .idx { left: auto; right: 13px; }
 
-.hero-art .word { font-size: 38px; left: 18px; bottom: 16px; }
+.hero-art .word { font-size: 26px; left: 18px; bottom: 16px; }
 
 /* pemisah antar butir metadata, biar nggak berdesakan */
 .tile-body .sub span:not(:first-child)::before,
@@ -825,12 +834,12 @@ html[data-theme="light"] body { background: linear-gradient(180deg, var(--panel-
 
 .art {
   position: relative; overflow: hidden;
-  background: linear-gradient(155deg, color-mix(in srgb, var(--pa) 44%, #0d1218) 0%, color-mix(in srgb, var(--pb) 92%, #070a0d) 100%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--panel-3) 84%, var(--pa)) 0%, var(--panel) 100%);
 }
 .art::after {
   content: ''; position: absolute; inset: 0;
   background-image: var(--grain); background-size: 120px;
-  opacity: .5; mix-blend-mode: overlay;
+  opacity: .16; mix-blend-mode: overlay;
 }
 .art .vign {
   position: absolute; inset: 0;
@@ -858,8 +867,8 @@ html[data-theme="light"] .art::after { opacity: .2; mix-blend-mode: multiply; }
   overflow: hidden; margin-bottom: 22px;
 }
 .hero-body { padding: 24px 26px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.hero .k { font: 600 var(--fs-1) var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .09em; }
-.hero h2 { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.13; text-wrap: balance; }
+.hero .k { font: 600 var(--fs-1) var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .09em; }
+.hero h2 { margin: 0; font-size: 29px; font-weight: 650; letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
 .hero .lead { margin: 0; font: var(--fs-5)/1.6 var(--serif); color: var(--text-2); max-width: 62ch; text-wrap: pretty; }
 .hero-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
 .hero-foot .fdate { font: 500 var(--fs-1) var(--mono); color: var(--muted); margin-right: auto; }
@@ -881,7 +890,7 @@ html[data-theme="light"] .art::after { opacity: .2; mix-blend-mode: multiply; }
 .zone-ongoing .zone2-head h2 { color: color-mix(in srgb, var(--info) 76%, var(--text)); }
 .zone-done .zone2-head h2 { color: color-mix(in srgb, var(--good) 70%, var(--text)); }
 
-.tiles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); }
+.tiles { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); }
 
 .tile {
   position: relative; overflow: hidden;
@@ -899,10 +908,10 @@ html[data-theme="light"] .art::after { opacity: .2; mix-blend-mode: multiply; }
 .tile.s-draft .art-tile { border-bottom-color: color-mix(in srgb, var(--warn) 65%, transparent); }
 .tile.s-ongoing .art-tile { border-bottom-color: color-mix(in srgb, var(--info) 65%, transparent); }
 .tile.s-done .art-tile { border-bottom-color: color-mix(in srgb, var(--good) 50%, transparent); }
-.tile-pill { position: absolute; top: 10px; right: 10px; z-index: 3; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(6px); }
+.tile-pill { position: absolute; top: 10px; right: 10px; z-index: 3; background: var(--panel-2); }
 
-.tile-body { padding: 13px 15px 14px; display: grid; gap: 7px; }
-.tile-body h3 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.22; text-wrap: balance; }
+.tile-body { padding: 14px 16px 15px; display: grid; gap: 8px; }
+.tile-body h3 { margin: 0; font-size: 17.5px; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
 .tile-hook {
   margin: 0; font-size: var(--fs-3); line-height: 1.5; color: var(--text-2);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -925,7 +934,7 @@ html[data-theme="light"] .art::after { opacity: .2; mix-blend-mode: multiply; }
 
 @media (max-width: 720px) {
   main { padding: 18px 0 84px; }
-  .board-head h1 { font-family: var(--serif); font-size: 26px; }
+  .board-head h1 { font-size: 26px; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-art { order: -1; height: 106px; border-left: 0; border-bottom: 1px solid var(--line); }
   .hero-art .mono { font-size: 34px; left: 14px; bottom: 10px; }
@@ -949,30 +958,8 @@ html[data-theme="light"] .art::after { opacity: .2; mix-blend-mode: multiply; }
   .topbar-inner a.iconbtn[href^="https://github.com"] { display: none; }
 }
 
-/* ============================================================================
-   Eksperimen arah tampilan (dipilih lewat <html data-look="...">):
-   calm      = satu keluarga warna, warna hanya untuk status (poster jadi tenang)
-   editorial = tanpa poster, daftar tipografis (indeks majalah)
-   ============================================================================ */
-
-/* ---- calm: bunyi pelan, sinyal tetap dari warna status ---- */
-html[data-look="calm"] .art {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--panel-3) 84%, var(--pa)) 0%, var(--panel) 100%);
-}
-html[data-look="calm"] .art .disc { opacity: .1; background: #fff; mix-blend-mode: soft-light; }
-html[data-look="calm"] .art .horizon { background: rgba(255, 255, 255, .1); }
-html[data-look="calm"] .art .frame { border-color: var(--line-2); inset: 9px; }
-html[data-look="calm"] .art::after { opacity: .16; }
-html[data-look="calm"] .art .word { color: var(--text-2); font-size: 17px; font-weight: 600; letter-spacing: .08em; }
-html[data-look="calm"] .art .idx { color: var(--muted); }
-html[data-look="calm"] .tile-pill { background: var(--panel-2); backdrop-filter: none; }
-html[data-look="calm"] .board-head .stat b { font-family: var(--sans); font-size: 19px; font-weight: 650; }
-html[data-look="calm"] .board-head h1,
-html[data-look="calm"] .hero h2,
-html[data-look="calm"] .tile-body h3 { font-family: var(--sans); letter-spacing: -.02em; }
-html[data-look="calm"] .hero .k, html[data-look="calm"] .zone2-head h2 { color: var(--muted); }
-html[data-look="calm"] .tiles { gap: 18px; }
-html[data-look="calm"] .tile-body { gap: 8px; padding: 14px 16px 15px; }
+/* ---- eksperimen arah tampilan: editorial dipakai saat kepadatan "rapat" ----
+   (arah "calm" sudah jadi tampilan dasar di atas) */
 
 /* ---- editorial: tanpa poster, tipografi yang bekerja ---- */
 html[data-look="editorial"] .tiles { display: block; margin-top: 2px; }

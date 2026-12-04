@@ -527,7 +527,7 @@ async function renderDraft(slug) {
 
     <header class="card desk-head">
       <div class="dh-grid">
-        ${posterHTML(e, 132, 'poster-lg')}
+        <div class="dh-art">${artHTML(e, 'art-detail')}</div>
         <div class="dh-body">
           <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
             <span class="pill ${esc(e.status)}"><i class="dot"></i>${stMeta(e.status).icon} ${esc(stMeta(e.status).label)}</span>
@@ -663,10 +663,17 @@ function toggleTheme() {
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', cur === 'light' ? '#f5f7f9' : '#0a0c0f');
 }
 
+/** Arah tampilan: "lega" pakai poster tenang, "rapat" jadi daftar tipografis. */
+function applyLook(density) {
+  if (density === 'compact') document.documentElement.dataset.look = 'editorial';
+  else delete document.documentElement.dataset.look;
+}
+
 function toggleDensity() {
   const cur = document.documentElement.dataset.density === 'compact' ? 'normal' : 'compact';
   document.documentElement.dataset.density = cur;
   try { localStorage.setItem('sd-density', cur); } catch (_) {}
+  applyLook(cur);
   document.querySelectorAll('.js-density').forEach((b) => {
     b.setAttribute('aria-pressed', String(cur === 'compact'));
     b.textContent = cur === 'compact' ? '◱ rapat' : '◲ lega';
@@ -718,6 +725,7 @@ try {
 // tombol density di topbar ikut state yang tersimpan
 (() => {
   const compact = document.documentElement.dataset.density === 'compact';
+  applyLook(compact ? 'compact' : 'normal');
   document.querySelectorAll('.js-density').forEach((b) => {
     b.setAttribute('aria-pressed', String(compact));
     b.textContent = compact ? '◱ rapat' : '◲ lega';
