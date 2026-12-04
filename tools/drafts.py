@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-drafts.py — kelola draft pendek dari terminal (dipakai juga saat update via chat).
+drafts.py, kelola draft pendek dari terminal (dipakai juga saat update via chat).
 
   # lihat semua draft + statusnya
   python3 tools/drafts.py list
@@ -133,7 +133,7 @@ def cmd_list(args) -> int:
 def cmd_add(args) -> int:
     slug = args.slug or slugify(args.title)
     if (DRAFTS_DIR / slug).exists():
-        sys.exit(f"folder drafts/{slug} sudah ada — pakai `edit` kalau mau mengubah")
+        sys.exit(f"folder drafts/{slug} sudah ada, pakai `edit` kalau mau mengubah")
     beats = read_beats(args.beats_file) if args.beats_file else []
     if not beats:
         sys.exit("beat kosong: isi --beats-file (atau `-` buat baca stdin)")

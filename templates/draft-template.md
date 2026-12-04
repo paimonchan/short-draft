@@ -16,7 +16,7 @@ tags: []
 ---
 
 <!--
-Aturan singkat (lengkapnya: docs/aturan-produksi.md — semuanya hasil render gagal, bukan tebakan):
+Aturan singkat (lengkapnya: docs/aturan-produksi.md, semuanya hasil render gagal, bukan tebakan):
 - objek kunci harus kebaca dari POV atas; jangan taruh apa pun di bawah badan
 - kamera = orang yang lebih tinggi MUNDUR DI DEPAN dia, menunduk ~50 derajat. Tulis semua arah
   relatif ke tubuhnya (di depan sepatu kanan, di samping paha kiri). Drift jauh boleh - yang

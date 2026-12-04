@@ -283,7 +283,7 @@ function tileHTML(e, i = 0) {
       <div class="tile-body">
         <h3>${hl(e.title)}</h3>
         ${e.has_hook
-          ? `<p class="tile-hook" title="isyarat hook — frame pertama: ${sig.frame1 ? '✓' : '✗'} · pertanyaan: ${sig.question ? '✓' : '✗'} · gerak: ${sig.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
+          ? `<p class="tile-hook" title="isyarat hook: frame pertama: ${sig.frame1 ? '✓' : '✗'} · pertanyaan: ${sig.question ? '✓' : '✗'} · gerak: ${sig.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
           : `${e.preview ? `<p class="tile-hook">${hl(e.preview)}</p>` : '<p class="tile-hook muted">beat belum diisi</p>'}`}
         ${subChips(e)}
         <div class="tile-foot">${meterHTML(e)}<span class="tdate">${esc(fmtDate(e.date))}</span></div>
@@ -307,7 +307,7 @@ function rowHTML(e) {
       <div class="t">
         <h3>${hl(e.title)}${e.series && INDEX.series.length > 1 ? `<span class="tag">${esc(e.series)}</span>` : ''}</h3>
         ${e.has_hook
-          ? `<p class="logline hook" title="isyarat hook — frame pertama: ${e.hook_signals.frame1 ? '✓' : '✗'} · pertanyaan: ${e.hook_signals.question ? '✓' : '✗'} · gerak: ${e.hook_signals.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
+          ? `<p class="logline hook" title="isyarat hook: frame pertama: ${e.hook_signals.frame1 ? '✓' : '✗'} · pertanyaan: ${e.hook_signals.question ? '✓' : '✗'} · gerak: ${e.hook_signals.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
           : `${e.preview ? `<p class="logline">${hl(e.preview)}</p>` : '<p class="logline muted">beat belum diisi</p>'}`}
         ${subChips(e)}
       </div>
@@ -390,7 +390,7 @@ function renderHome() {
             <p>Draft pendek buat video AI: satu draft cuma beberapa beat + statusnya
                (📝 draft · 🔧 ongoing · ✅ done · ⚠ = metadata belum lengkap). Klik baris buat baca
                lengkap &amp; copas teksnya, atau tekan ⧉ buat langsung nyalin satu draft.</p>
-            <p class="hintline">Nambah draft / naik-turunin status: kirim di chat. Web ini cuma baca —
+            <p class="hintline">Nambah draft / naik-turunin status: kirim di chat. Web ini cuma baca,
                isinya berasal dari repo.</p>
           </div>
         </details>
@@ -562,7 +562,7 @@ async function renderDraft(slug) {
     <div class="desk wide">
       <div id="deskbody">
         <section class="card sect" id="sect-hook">
-          <div class="sect-head"><span class="k">hook</span><h2>Hook (0–2,2 dtk)</h2>
+          <div class="sect-head"><span class="k">hook</span><h2>Hook (0-2,2 dtk)</h2>
             <span class="hint">${e.has_hook ? `isyarat ${e.hook_score}/3` : 'belum diisi'}</span></div>
           ${e.has_hook ? `
             <p class="hooktext">🎣 ${esc(e.hook)}</p>

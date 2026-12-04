@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_index.py — scan drafts/**/draft.md → index.json (sumber data web) + data/<slug>.json.
+build_index.py, scan drafts/**/draft.md → index.json (sumber data web) + data/<slug>.json.
 
 Satu draft pendek = satu folder:
 
@@ -257,7 +257,7 @@ def build_entry(path: Path) -> dict:
 
 
 def error_list(entries: list) -> tuple:
-    """(errors, warnings) — error bikin web rusak, warning cuma belum lengkap."""
+    """(errors, warnings), error bikin web rusak, warning cuma belum lengkap."""
     errors, warnings = [], []
     seen = {}
     for e in entries:
@@ -301,11 +301,11 @@ def main() -> int:
     errors, warnings = error_list(entries)
     if args.check:
         if warnings and not args.quiet:
-            print(f"PERINGATAN (tidak menggagalkan build) — {len(warnings)}")
+            print(f"PERINGATAN (tidak menggagalkan build), {len(warnings)}")
             for w in warnings:
                 print("  ·", w)
         if errors:
-            print(f"\nMASALAH SKEMA — {len(errors)}")
+            print(f"\nMASALAH SKEMA, {len(errors)}")
             for x in errors:
                 print("  ✗", x)
             return 1

@@ -576,7 +576,7 @@ footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; align-items: cent
 .chip.sig.no b { color: var(--warn); }
 
 /* ============================================================================
-   Design pass 2026-11-15 — hierarki, kenyamanan baca, target sentuh.
+   Design pass 2026-11-15, hierarki, kenyamanan baca, target sentuh.
    Aturan yang dipegang: semua warna dari token (nggak ada hex baru di komponen),
    tanpa glow blob, transisi seragam 180ms, prefers-reduced-motion tetap dihormati
    (aturan global di atas), dan tiap teks yang membawa informasi minimal 12px.
@@ -732,7 +732,7 @@ body.scrolled .topbar { box-shadow: var(--shadow-stuck); }
 }
 
 /* ============================================================================
-   v2 — papan berbasis poster: hero sinematik, kisi tile, art bertekstur film.
+   v2, papan berbasis poster: hero sinematik, kisi tile, art bertekstur film.
    Aturan keluarga yang tetap dipegang: 1px border, elevasi lewat shadow halus,
    tanpa glow blob (tekstur dari grain + vignette, bukan cahaya), warna dari token.
    ============================================================================ */
@@ -949,13 +949,76 @@ html[data-theme="light"] .art::after { opacity: .2; mix-blend-mode: multiply; }
   .topbar-inner a.iconbtn[href^="https://github.com"] { display: none; }
 }
 
+/* ============================================================================
+   Eksperimen arah tampilan (dipilih lewat <html data-look="...">):
+   calm      = satu keluarga warna, warna hanya untuk status (poster jadi tenang)
+   editorial = tanpa poster, daftar tipografis (indeks majalah)
+   ============================================================================ */
+
+/* ---- calm: bunyi pelan, sinyal tetap dari warna status ---- */
+html[data-look="calm"] .art {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--panel-3) 84%, var(--pa)) 0%, var(--panel) 100%);
+}
+html[data-look="calm"] .art .disc { opacity: .1; background: #fff; mix-blend-mode: soft-light; }
+html[data-look="calm"] .art .horizon { background: rgba(255, 255, 255, .1); }
+html[data-look="calm"] .art .frame { border-color: var(--line-2); inset: 9px; }
+html[data-look="calm"] .art::after { opacity: .16; }
+html[data-look="calm"] .art .word { color: var(--text-2); font-size: 17px; font-weight: 600; letter-spacing: .08em; }
+html[data-look="calm"] .art .idx { color: var(--muted); }
+html[data-look="calm"] .tile-pill { background: var(--panel-2); backdrop-filter: none; }
+html[data-look="calm"] .board-head .stat b { font-family: var(--sans); font-size: 19px; font-weight: 650; }
+html[data-look="calm"] .board-head h1,
+html[data-look="calm"] .hero h2,
+html[data-look="calm"] .tile-body h3 { font-family: var(--sans); letter-spacing: -.02em; }
+html[data-look="calm"] .hero .k, html[data-look="calm"] .zone2-head h2 { color: var(--muted); }
+html[data-look="calm"] .tiles { gap: 18px; }
+html[data-look="calm"] .tile-body { gap: 8px; padding: 14px 16px 15px; }
+
+/* ---- editorial: tanpa poster, tipografi yang bekerja ---- */
+html[data-look="editorial"] .tiles { display: block; margin-top: 2px; }
+html[data-look="editorial"] .zone2-head { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+html[data-look="editorial"] .tile {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 20px; align-items: baseline;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none;
+  padding: 17px 4px 18px; animation: none; transform: none !important;
+}
+html[data-look="editorial"] .tile:hover { background: color-mix(in srgb, var(--panel) 55%, transparent); box-shadow: none; }
+html[data-look="editorial"] .tile-main { display: contents; }
+html[data-look="editorial"] .art-tile { display: none; }
+html[data-look="editorial"] .tile-pill { position: static; grid-column: 1; grid-row: 1; justify-self: start; background: none; border-color: transparent; padding: 0; }
+html[data-look="editorial"] .tile-body { display: contents; }
+html[data-look="editorial"] .tile-body h3 { grid-column: 2; grid-row: 1; font-size: 21px; }
+html[data-look="editorial"] .tile-hook { grid-column: 2; grid-row: 2; -webkit-line-clamp: 1; max-width: 78ch; margin-top: 3px; }
+html[data-look="editorial"] .tile-body .sub { grid-column: 3; grid-row: 1; justify-self: end; text-align: right; }
+html[data-look="editorial"] .tile-foot { grid-column: 3; grid-row: 2; justify-self: end; padding-right: 0; margin-top: 3px; }
+html[data-look="editorial"] .tile-foot .meter { flex: 0 0 auto; min-width: 132px; }
+html[data-look="editorial"] .tile .copybtn { position: static; grid-column: 1; grid-row: 2; justify-self: start; opacity: 1; width: 32px; height: 32px; }
+html[data-look="editorial"] .tile.s-draft { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--warn) 75%, transparent); }
+html[data-look="editorial"] .tile.s-ongoing { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--info) 75%, transparent); }
+html[data-look="editorial"] .tile.s-done { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--good) 60%, transparent); }
+html[data-look="editorial"] .tiles { padding-left: 14px; }
+html[data-look="editorial"] .hero { display: block; padding: 22px 24px; }
+html[data-look="editorial"] .hero-art { display: none; }
+html[data-look="editorial"] .hero h2 { font-size: 34px; }
+html[data-look="editorial"] .hero-body { padding: 0; }
+
+@media (max-width: 720px) {
+  html[data-look="editorial"] .tile { grid-template-columns: 26px minmax(0, 1fr); gap: 4px 12px; padding: 14px 2px; }
+  html[data-look="editorial"] .tile-body h3 { grid-column: 2; grid-row: 1; font-size: 19px; }
+  html[data-look="editorial"] .tile-hook { grid-column: 2; grid-row: 2; -webkit-line-clamp: 2; }
+  html[data-look="editorial"] .tile-body .sub { grid-column: 2; grid-row: 3; justify-self: start; text-align: left; }
+  html[data-look="editorial"] .tile-foot { grid-column: 2; grid-row: 4; justify-self: start; }
+  html[data-look="editorial"] .tile .copybtn { display: none; }
+  html[data-look="editorial"] .hero h2 { font-size: 25px; }
+}
+
 @media print {
   .hero-art { display: none; }
   .tile { box-shadow: none; break-inside: avoid; }
 }
 
 /* ============================================================================
-   Design pass bagian 2 — konsistensi kartu unggulan, chrome HP dipadatkan,
+   Design pass bagian 2, konsistensi kartu unggulan, chrome HP dipadatkan,
    sisa teks di bawah 12px dihabiskan (sisa hanya label dekoratif poster).
    ============================================================================ */
 

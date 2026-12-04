@@ -1,7 +1,7 @@
 # Short Draft
 
 Papan **draft pendek** buat produksi video AI (target: **MiniMax H3**): satu draft cuma
-beberapa **beat** — aksi yang kelihatan kamera — plus status produksinya.
+beberapa **beat**, aksi yang kelihatan kamera, plus status produksinya.
 
 Web: **https://paimonchan.github.io/short-draft/** (read-only, tiap draft bisa dicopas)
 
@@ -46,10 +46,10 @@ frontmatter `lane`). Kalau `lane` kosong, draft-nya masih `draft`.
 
 ## Aturan produksi
 
-> **Sebelum nulis draft baru: baca `docs/aturan-produksi.md` dulu.** Dokumen itu hidup —
+> **Sebelum nulis draft baru: baca `docs/aturan-produksi.md` dulu.** Dokumen itu hidup,
 > hasil rombak render, dan akan terus bertambah tiap kali draft dirombak.
 
-`docs/aturan-produksi.md` — aturan yang **lahir dari render nyata**, hasil rombak draft `eskrim`,
+`docs/aturan-produksi.md`, aturan yang **lahir dari render nyata**, hasil rombak draft `eskrim`,
 `jaket`, `sandal`, lalu direvisi lagi dari lane `apel` dan `tisu`. Ringkasnya:
 
 - objek kunci harus terbaca dari **POV atas**; jangan taruh apa pun di bawah badan
@@ -59,7 +59,7 @@ frontmatter `lane`). Kalau `lane` kosong, draft-nya masih `draft`.
 - **kaki dipakai**: jalan, langkah menyamping, putar badan, sepakan ringan. Yang dilarang cuma
   angkat kaki setinggi lutut, jongkok dalam, dan membungkuk sampai kepala di bawah pinggang
 - muka tetap terangkat ke lensa; kalau perlu lihat ke bawah cukup `chin dip` beberapa senti
-- kamera = orang lebih tinggi yang **mundur di depan dia** (~50°) — drift jauh boleh, yang dilarang
+- kamera = orang lebih tinggi yang **mundur di depan dia** (~50°), drift jauh boleh, yang dilarang
   lompatan; jangan parkir di beat akhir
 - kalau sudah ada render: ukur **per window**, bukan rata-rata klip (rata-rata sehat bisa
   menyembunyikan 7 detik berdiri diam)
@@ -70,12 +70,12 @@ Template draft baru sudah memuat ringkasan ini sebagai komentar.
 
 Tiga bentuk, semuanya di `templates/`:
 
-- **default** (`draft-template.md`) — 6 beat, ~15 dtk, satu lokasi, satu take. Ini satu-satunya
+- **default** (`draft-template.md`), 6 beat, ~15 dtk, satu lokasi, satu take. Ini satu-satunya
   bentuk yang sudah pernah dirender.
-- **loop pendek** (`draft-template-loop.md`) — 4 beat, ~9 dtk, frame terakhir = frame pertama.
-- **dua segmen** (`draft-template-2-segmen.md`) — 12 beat, ~30 dtk, pindah tempat sekali.
+- **loop pendek** (`draft-template-loop.md`), 4 beat, ~9 dtk, frame terakhir = frame pertama.
+- **dua segmen** (`draft-template-2-segmen.md`), 12 beat, ~30 dtk, pindah tempat sekali.
 
-Dua yang terakhir **belum pernah dirender** — aturan produksinya sama, tapi perlakukan sebagai
+Dua yang terakhir **belum pernah dirender**, aturan produksinya sama, tapi perlakukan sebagai
 usulan sampai ada hasil render pertama.
 
 ## Nambah / ngubah draft
@@ -110,12 +110,12 @@ Push ke `main` → GitHub Actions regenerate + deploy Pages otomatis.
 
 ## Update via chat (loop-nya)
 
-1. Kirim draft / status baru di chat — teks bebas, bentuknya seperti yang biasa ditulis.
+1. Kirim draft / status baru di chat, teks bebas, bentuknya seperti yang biasa ditulis.
 2. Agent bikin/ubah file-nya lewat `tools/drafts.py`, jalankan `build_index.py --check` + tests.
 3. Push ke `main` → web update sendiri (±1 menit).
 
 Jadi web-nya **read-only**: halaman cuma membaca `index.json` + `data/*.json`. Tidak ada
-editor, tidak ada form — angka status di web selalu datang dari frontmatter draft.
+editor, tidak ada form, angka status di web selalu datang dari frontmatter draft.
 
 ## Frontmatter
 
@@ -132,13 +132,13 @@ duration: 15           # target durasi klip (detik), boleh kosong
 setting: "Rumah Sirin (kamar mandi, sofa, meja)"
 characters: [Cha Sirin]
 logline: ""
-hook: "Frame 1: ... — pertanyaan: ...?"   # apa yang sudah terjadi di frame pertama
+hook: "Frame 1: ..., pertanyaan: ...?"   # apa yang sudah terjadi di frame pertama
 source: "chat"
 tags: [sirin, smol, komedi]
 ---
 ```
 
-### `hook` — satu baris, isinya frame pertama
+### `hook`, satu baris, isinya frame pertama
 
 `hook` bukan ringkasan cerita. Isinya: **apa yang sudah terjadi di detik 0** (mid-failure,
 bukan setup) + pertanyaan yang bikin orang berhenti scroll. Dasar aturannya ada di lane
@@ -158,7 +158,7 @@ di tiap baris, satu statistik `🎣 ada hook`, dan chip filter `🎣 hook kosong
 melihat draft mana yang belum punya hook.
 
 `3/3` bukan target wajib. Hook yang murni pertanyaan (frame pertama diam, pertanyaannya
-yang bekerja) wajar dapat `2/3`; yang penting isinya bukan setup — bukan "orang berjalan
+yang bekerja) wajar dapat `2/3`; yang penting isinya bukan setup, bukan "orang berjalan
 masuk lalu mulai bicara".
 
 Aturan penting:
@@ -167,7 +167,7 @@ Aturan penting:
   `build_index.py` mati untuk seluruh repo, bukan cuma entry itu. `tools/drafts.py` selalu
   mengutip sendiri.
 - Body = **daftar beat**: satu butir list = satu beat. Arahan kamera ditulis sebagai beat
-  sendiri (`POV ada di atas sirin lalu zooming in`) — build mendeteksinya sebagai beat kamera
+  sendiri (`POV ada di atas sirin lalu zooming in`), build mendeteksinya sebagai beat kamera
   dan menandainya 🎥 di web.
 - Isinya bebas bahasa & gaya: yang penting satu beat bisa dibayangin jadi satu shot.
 
@@ -176,13 +176,13 @@ Aturan penting:
 `build_index.py` ngitung jumlah beat, kata, **beat kamera** (heuristik kata kunci: POV, zoom,
 kamera, berputar, sudut, …), dan 8 pemeriksaan **kesiapan metadata** yang tampil di halaman
 draft: judul, status valid, ≥3 beat, ada arahan kamera, setting, tag, format, lane. `duration`
-tetap ada sebagai kolom bebas (ditampilkan kalau diisi) tapi **bukan** syarat kesiapan — draft
+tetap ada sebagai kolom bebas (ditampilkan kalau diisi) tapi **bukan** syarat kesiapan, draft
 pendek sering belum punya target durasi, dan peringatan yang muncul di semua baris berhenti jadi
 informasi.
 
 `--check` (dipakai CI) gagal **hanya** untuk hal yang bikin web rusak: frontmatter nggak
 kebaca, `title` kosong, `status` di luar daftar, tidak ada beat, slug duplikat. Draft yang
-belum lengkap cuma jadi **peringatan** — CI tetap jalan, jadi nggak nyangkut gara-gara draft
+belum lengkap cuma jadi **peringatan**, CI tetap jalan, jadi nggak nyangkut gara-gara draft
 setengah jadi.
 
 ## Web
@@ -195,7 +195,7 @@ draft dibuka.
   pencarian (judul, beat, tag, setting, lane), filter status + **⚠ kurang meta** (baris yang
   metadatanya belum lengkap), tombol density, tema terang/gelap, **⧉ salin daftar** (judul +
   status, siap tempel), dan **⧉ salin per baris** (nyalin teks satu draft tanpa membukanya).
-- **Halaman draft**: beat satu per satu — **tiap beat punya tombol salin sendiri**, plus
+- **Halaman draft**: beat satu per satu, **tiap beat punya tombol salin sendiri**, plus
   **Salin teks** (teks polos ala chat), **Salin markdown**, **Unduh .md**, panel kesiapan
   metadata, markdown mentah, dan pindah draft lewat tombol ←/→ (atau tombol panah di keyboard).
 - Keyboard: `/` fokus pencarian, `t` tema, `d` density, `Esc` balik ke papan.
@@ -203,5 +203,5 @@ draft dibuka.
 **Aturan tampil di web (penting):** `draft.md` → bagian **Beat**, `notes.md` → **Catatan
 produksi**. File lain (nama bebas) **tidak akan muncul** di web; `build_index.py` cuma memberi
 peringatan. Jadi kalau menambah jenis file baru, **tambahkan dulu render-nya di `assets/app.js`**
-— jangan cuma taruh file lalu kasih link ke GitHub, karena halaman ini permukaan baca utamanya.
+, jangan cuma taruh file lalu kasih link ke GitHub, karena halaman ini permukaan baca utamanya.
 Kalau `assets/*.js`/`*.css` berubah, naikkan `?v=` di `index.html`.
