@@ -219,15 +219,21 @@ function posterHTML(e, h = 76, extra = '') {
   return `<div class="poster ${extra} p-${p.pat}" style="width:${p.width}px;height:${h}px;--pa:${p.pal.a};--pb:${p.pal.b}" aria-hidden="true"><span class="mono">${esc(p.mono)}</span>${h >= 100 && p.fmt ? `<i class="fmt">${esc(p.fmt)}</i>` : ''}</div>`;
 }
 
+function beatTicks(e) {
+  const n = Math.max(0, Math.min(24, e.beats_count || 0));
+  const cam = Math.max(0, Math.min(n, e.camera_beats || 0));
+  let t = '';
+  for (let i = 1; i <= n; i++) t += `<i${i <= cam ? ' class="cam"' : ''}></i>`;
+  return t;
+}
+
 /** Strip beat: satu batang per beat, batang kamera ditandai lebih terang.
     Ini yang bikin baris kebaca sebagai draft video, bukan baris tabel biasa. */
 function beatsHTML(e) {
   const n = Math.max(0, Math.min(24, e.beats_count || 0));
   const cam = Math.max(0, Math.min(n, e.camera_beats || 0));
   if (!n) return '';
-  let ticks = '';
-  for (let i = 1; i <= n; i++) ticks += `<i${i <= cam ? ' class="cam"' : ''}></i>`;
-  return `<span class="beats" title="${n} beat, ${cam} di antaranya beat kamera">${ticks}</span>`;
+  return `<span class="beats" title="${n} beat, ${cam} di antaranya beat kamera">${beatTicks(e)}</span>`;
 }
 
 /** Baris meta + meter dipakai bersama baris papan & kartu unggulan, biar konsisten. */
@@ -255,19 +261,23 @@ function meterHTML(e) {
         </div>`;
 }
 
-/** Art poster CSS: susunan geometris + pola + grain + vignette, deterministik dari slug. */
+/** Art CSS: satu blok tenang dengan pendar hue milik draf itu sendiri.
+    Pola ramai (garis, disc, horizon, vignette) dibuang: warna tetap hanya
+    untuk status, art cukup memberi identitas. Kelas art-tile / art-detail /
+    hero-art hanya mengatur ukuran. */
 function artHTML(e, cls = '', i = null) {
   const k = hash32(String(e.slug || e.title || 'x'));
   const pal = PALETTES[k % PALETTES.length];
-  const pat = PATTERNS[(k >>> 3) % PATTERNS.length];
   const last = String(e.title || '?').trim().split(/\s+/).pop() || '?';
   const w = last.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   const mark = w.length >= 2 ? w.slice(0, 10) : String(e.slug || 'x').slice(0, 2).toUpperCase();
   const idx = i === null ? '' : `<span class="idx">${String(i + 1).padStart(2, '0')}</span>`;
-  const v = k % 4;
-  return `<div class="art p-${pat} v${v} ${cls}" style="--pa:${pal.a};--pb:${pal.b}" aria-hidden="true">`
-    + '<i class="disc"></i><i class="horizon"></i><i class="vign"></i><i class="frame"></i>'
-    + `<span class="word">${esc(mark)}</span>${idx}</div>`;
+  const big = /art-detail|hero-art/.test(cls);
+  const foot = big && e.beats_count
+    ? `<span class="art-foot"><span class="beats">${beatTicks(e)}</span>${e.duration ? `<b>${esc(String(e.duration))}</b>` : ''}</span>`
+    : '';
+  return `<div class="art tidy ${cls}" style="--pa:${pal.a};--pb:${pal.b}" aria-hidden="true">`
+    + `<span class="word">${esc(mark)}</span>${idx}${foot}</div>`;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];

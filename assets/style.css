@@ -1221,8 +1221,49 @@ html[data-look="editorial"] .tile { border-left-width: 0; }
 .tile-hook { -webkit-line-clamp: 2; font-size: var(--fs-3); line-height: 1.55; }
 .tile-main { grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 18px; padding: 13px 0 14px; }
 .art-tile { width: 60px; height: 60px; border-radius: 12px; }
-.art { background: linear-gradient(160deg, color-mix(in srgb, var(--panel-3) 62%, var(--pa)) 0%, var(--panel) 100%); }
-.art .word { color: color-mix(in srgb, var(--text-2) 86%, var(--pa)); }
+/* art: satu bahasa untuk list, hero, dan detail. Bidang hue rata (bukan
+   gradasi keruh) + garis hue + tanda frame video. Warna tetap hanya untuk status. */
+.art.tidy {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--pa) 15%, var(--panel-2));
+  border: 1px solid color-mix(in srgb, var(--pa) 34%, transparent);
+}
+/* chip di list ada di aliran normal, jadi dia sendiri yang jadi acuan posisi.
+   Di hero dan detail, art ditarik absolute oleh .hero-art / .dh-art. */
+.art-tile { position: relative; }
+.art.tidy > i { display: none; }
+.art.tidy::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(62% 52% at 82% 6%, color-mix(in srgb, var(--pa) 26%, transparent) 0%, transparent 74%);
+}
+.art.tidy::after {
+  content: ''; position: absolute; inset: 7px; border-radius: 3px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+}
+.art.tidy .word {
+  position: absolute; z-index: 2; text-transform: uppercase;
+  color: color-mix(in srgb, #fff 86%, var(--pa)); letter-spacing: .1em;
+}
+/* chip di list: wordmark kecil di tengah bawah. Ukuran minimum 12px. */
+.art-tile .word { left: 0; right: 0; bottom: 8px; text-align: center; font: 600 12px/1 var(--sans); }
+.art-tile .idx { position: absolute; left: 0; right: 0; top: 6px; text-align: center; z-index: 2;
+  font: 600 12px/1 var(--mono); letter-spacing: .06em; color: rgba(255, 255, 255, .52); }
+/* art besar (detail + hero): wordmark seperti huruf sampul, tengah */
+.art-detail .word, .hero-art .word {
+  left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center;
+  font: 700 30px/1 var(--sans); letter-spacing: .18em; text-indent: .18em;
+}
+.hero-art .word { font-size: 24px; }
+.art-detail .idx, .hero-art .idx { position: absolute; left: 11px; top: 10px; z-index: 2;
+  font: 600 12px/1 var(--mono); letter-spacing: .08em; color: rgba(255, 255, 255, .55); }
+/* baris bawah art besar: strip beat + durasi, tanda ini frame video */
+.art-foot {
+  position: absolute; left: 12px; right: 12px; bottom: 11px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.art-foot b { font: 500 12px/1 var(--mono); letter-spacing: .04em; color: color-mix(in srgb, var(--text) 78%, transparent); }
+.art .beats i { width: 3.5px; height: 12px; background: color-mix(in srgb, var(--pa) 34%, transparent); }
+.art .beats i.cam { background: color-mix(in srgb, var(--pa) 95%, transparent); }
 .tile-body .sub { margin-top: 3px; }
 
 /* hero: balik punya bobot, tapi tetap pendek */
