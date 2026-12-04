@@ -759,6 +759,10 @@ body.scrolled .topbar { box-shadow: var(--shadow-stuck); }
 .footrepo { font-size: var(--fs-1); }
 @media (pointer: coarse) { .footrepo { padding: 12px 0; } }
 
+/* sisa label mikro di halaman draft (nomor beat, kunci bagian, hint) */
+.beat .bn, .sect-head .k, .sect-head .hint, .seg .st small, .rail-card h4 { font-size: var(--fs-1); }
+.sect-foot { font-size: var(--fs-1); }
+
 @media (max-width: 720px) {
   .howto { margin: 4px 0 0; }
   .howto > summary {
