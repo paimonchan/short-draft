@@ -1193,3 +1193,73 @@ main { padding: 18px 0 88px; }
   .toolbar .spacer { display: none; }
   .toolbar .js-board-copy { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ============================================================================
+   v6: karakter. Daftar padat tadi benar secara ruang tapi datar dan terasa
+   seperti tabel lama. Yang ditambah: judul draf pakai serif (rasa majalah),
+   garis status di tepi kiri, chip art berhue jelas, hook dua baris supaya
+   enak dibaca, dan hero yang punya kehadiran lagi. Tetap satu keluarga warna,
+   warna tetap hanya untuk status.
+   Ditulis paling bawah supaya menang dari blok v2 sampai v5 tanpa perang spesifisitas.
+   ============================================================================ */
+
+.tile {
+  border-left: 3px solid transparent;
+  transition: background var(--t2) var(--ease), border-color var(--t2) var(--ease);
+}
+.tile.s-draft { border-left-color: color-mix(in srgb, var(--warn) 78%, transparent); }
+.tile.s-ongoing { border-left-color: color-mix(in srgb, var(--info) 78%, transparent); }
+.tile.s-done { border-left-color: color-mix(in srgb, var(--good) 48%, transparent); }
+.tile:hover, .tile:focus-within { background: color-mix(in srgb, var(--panel) 72%, transparent); }
+html[data-look="editorial"] .tile { border-left-width: 0; }
+
+/* judul draf: serif, lebih besar, jarak huruf rapat */
+.tile-body h3 {
+  font-family: var(--serif); font-size: 19px; font-weight: 600;
+  letter-spacing: -.018em; line-height: 1.2;
+}
+.tile-hook { -webkit-line-clamp: 2; font-size: var(--fs-3); line-height: 1.55; }
+.tile-main { grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 18px; padding: 13px 0 14px; }
+.art-tile { width: 60px; height: 60px; border-radius: 12px; }
+.art { background: linear-gradient(160deg, color-mix(in srgb, var(--panel-3) 62%, var(--pa)) 0%, var(--panel) 100%); }
+.art .word { color: color-mix(in srgb, var(--text-2) 86%, var(--pa)); }
+.tile-body .sub { margin-top: 3px; }
+
+/* hero: balik punya bobot, tapi tetap pendek */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 186px;
+  gap: 20px; padding: 20px 22px; margin-bottom: 16px; overflow: hidden;
+}
+.hero-art { display: block; position: relative; grid-column: 2; grid-row: 1; height: 136px; border-radius: 12px; overflow: hidden; }
+.hero-art .art { position: absolute; inset: 0; }
+.hero h2 { font-family: var(--serif); font-size: 27px; font-weight: 600; letter-spacing: -.02em; }
+.hero .lead { -webkit-line-clamp: 2; font-size: 14.5px; }
+.hero-foot .meter, .hero-foot .fdate { display: flex; }
+.hero-foot { margin-top: 2px; }
+
+/* kepala papan: judul lebih tegas */
+.board-head h1 { font-size: 32px; font-weight: 700; letter-spacing: -.03em; }
+.board-head .stat b { font-size: 16px; }
+
+/* strip beat: batang per beat, batang kamera lebih terang. Angkanya tetap ada di sebelahnya. */
+.beats { display: inline-flex; align-items: center; gap: 3.5px; margin-right: 2px; vertical-align: -1px; }
+.beats i { width: 4px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--text-2) 40%, transparent); }
+.beats i.cam { background: color-mix(in srgb, var(--accent) 88%, transparent); }
+
+/* napas di kolom kanan dan antara judul dan hook */
+.tile-foot { gap: 6px; }
+.meter .track { margin-top: 4px; }
+.tile-body h3 { margin-bottom: 1px; }
+.tile-body .sub { row-gap: 4px; }
+.pill { height: 25px; }
+
+@media (max-width: 720px) {
+  .tile-main { grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; padding: 12px 0 13px; }
+  .tile-body h3 { font-size: 17.5px; }
+  .tile-hook { font-size: var(--fs-2); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 15px 16px; }
+  .hero-art { grid-column: 1; grid-row: 1; height: 104px; }
+  .hero h2 { font-size: 22px; }
+  .board-head h1 { font-size: 27px; }
+  .beats i { height: 11px; }
+}

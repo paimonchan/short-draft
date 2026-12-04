@@ -219,11 +219,23 @@ function posterHTML(e, h = 76, extra = '') {
   return `<div class="poster ${extra} p-${p.pat}" style="width:${p.width}px;height:${h}px;--pa:${p.pal.a};--pb:${p.pal.b}" aria-hidden="true"><span class="mono">${esc(p.mono)}</span>${h >= 100 && p.fmt ? `<i class="fmt">${esc(p.fmt)}</i>` : ''}</div>`;
 }
 
+/** Strip beat: satu batang per beat, batang kamera ditandai lebih terang.
+    Ini yang bikin baris kebaca sebagai draft video, bukan baris tabel biasa. */
+function beatsHTML(e) {
+  const n = Math.max(0, Math.min(24, e.beats_count || 0));
+  const cam = Math.max(0, Math.min(n, e.camera_beats || 0));
+  if (!n) return '';
+  let ticks = '';
+  for (let i = 1; i <= n; i++) ticks += `<i${i <= cam ? ' class="cam"' : ''}></i>`;
+  return `<span class="beats" title="${n} beat, ${cam} di antaranya beat kamera">${ticks}</span>`;
+}
+
 /** Baris meta + meter dipakai bersama baris papan & kartu unggulan, biar konsisten. */
 function subChips(e) {
   const missing = (e.checks || []).filter((c) => !c.ok).map((c) => c.label.toLowerCase());
   return `
         <div class="sub">
+          ${beatsHTML(e)}
           <span>${e.beats_count} beat</span>
           ${e.camera_beats ? `<span>🎥 ${e.camera_beats} kamera</span>` : ''}
           ${e.format ? `<span>${esc(e.format)}</span>` : ''}
