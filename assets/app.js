@@ -233,7 +233,7 @@ function beatsHTML(e) {
   const n = Math.max(0, Math.min(24, e.beats_count || 0));
   const cam = Math.max(0, Math.min(n, e.camera_beats || 0));
   if (!n) return '';
-  return `<span class="beats" title="${n} beat, ${cam} di antaranya beat kamera">${beatTicks(e)}</span>`;
+  return `<span class="bstrip" title="${n} beat, ${cam} di antaranya beat kamera">${beatTicks(e)}</span>`;
 }
 
 /** Baris meta + meter dipakai bersama baris papan & kartu unggulan, biar konsisten. */
@@ -274,7 +274,7 @@ function artHTML(e, cls = '', i = null) {
   const idx = i === null ? '' : `<span class="idx">${String(i + 1).padStart(2, '0')}</span>`;
   const big = /art-detail|hero-art/.test(cls);
   const foot = big && e.beats_count
-    ? `<span class="art-foot"><span class="beats">${beatTicks(e)}</span>${e.duration ? `<b>${esc(String(e.duration))}</b>` : ''}</span>`
+    ? `<span class="art-foot"><span class="bstrip">${beatTicks(e)}</span>${e.duration ? `<b>${esc(String(e.duration))}</b>` : ''}</span>`
     : '';
   return `<div class="art tidy ${cls}" style="--pa:${pal.a};--pb:${pal.b}" aria-hidden="true">`
     + `<span class="word">${esc(mark)}</span>${idx}${foot}</div>`;

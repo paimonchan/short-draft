@@ -1262,8 +1262,8 @@ html[data-look="editorial"] .tile { border-left-width: 0; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .art-foot b { font: 500 12px/1 var(--mono); letter-spacing: .04em; color: color-mix(in srgb, var(--text) 78%, transparent); }
-.art .beats i { width: 3.5px; height: 12px; background: color-mix(in srgb, var(--pa) 34%, transparent); }
-.art .beats i.cam { background: color-mix(in srgb, var(--pa) 95%, transparent); }
+.art .bstrip i { width: 3.5px; height: 12px; background: color-mix(in srgb, var(--pa) 34%, transparent); }
+.art .bstrip i.cam { background: color-mix(in srgb, var(--pa) 95%, transparent); }
 .tile-body .sub { margin-top: 3px; }
 
 /* hero: balik punya bobot, tapi tetap pendek */
@@ -1282,10 +1282,11 @@ html[data-look="editorial"] .tile { border-left-width: 0; }
 .board-head h1 { font-size: 32px; font-weight: 700; letter-spacing: -.03em; }
 .board-head .stat b { font-size: 16px; }
 
-/* strip beat: batang per beat, batang kamera lebih terang. Angkanya tetap ada di sebelahnya. */
-.beats { display: inline-flex; align-items: center; gap: 3.5px; margin-right: 2px; vertical-align: -1px; }
-.beats i { width: 4px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--text-2) 40%, transparent); }
-.beats i.cam { background: color-mix(in srgb, var(--accent) 88%, transparent); }
+/* strip beat di baris list dan art. Kelasnya .bstrip, BUKAN .beats:
+   .beats sudah dipakai daftar beat di halaman detail (grid tegak). */
+.bstrip { display: inline-flex; align-items: center; gap: 3.5px; margin-right: 2px; vertical-align: -1px; }
+.bstrip i { width: 4px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--text-2) 40%, transparent); }
+.bstrip i.cam { background: color-mix(in srgb, var(--accent) 88%, transparent); }
 
 /* napas di kolom kanan dan antara judul dan hook */
 .tile-foot { gap: 6px; }
@@ -1302,5 +1303,5 @@ html[data-look="editorial"] .tile { border-left-width: 0; }
   .hero-art { grid-column: 1; grid-row: 1; height: 104px; }
   .hero h2 { font-size: 22px; }
   .board-head h1 { font-size: 27px; }
-  .beats i { height: 11px; }
+  .bstrip i { height: 11px; }
 }
