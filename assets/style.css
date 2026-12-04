@@ -1012,15 +1012,17 @@ html[data-look="editorial"] .hero-body { padding: 0; }
 
 .wrap { max-width: min(1600px, 94vw); }
 
-.tiles {
+/* pakai .zone2 di depan supaya menang dari aturan .tiles satu kolom di blok v3 */
+.zone2 .tiles {
   grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr));
-  column-gap: 34px;
+  gap: 0 34px;
 }
-.tiles .tile:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+/* zona yang cuma punya satu draf: barisnya dipakai penuh, jangan sisakan kolom kosong */
+.zone2 .tiles > .tile:only-child { grid-column: 1 / -1; }
 
-html[data-look="editorial"] .tiles {
+html[data-look="editorial"] .zone2 .tiles {
   grid-template-columns: repeat(auto-fill, minmax(min(620px, 100%), 1fr));
-  column-gap: 30px;
+  gap: 0 30px;
 }
 
 @media (min-width: 1500px) {
@@ -1028,7 +1030,7 @@ html[data-look="editorial"] .tiles {
 }
 
 @media (max-width: 720px) {
-  .tiles, html[data-look="editorial"] .tiles { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .zone2 .tiles, html[data-look="editorial"] .zone2 .tiles { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 /* ============================================================================

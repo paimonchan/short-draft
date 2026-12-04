@@ -259,6 +259,14 @@ function artHTML(e, cls = '', i = null) {
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+/** Potong di batas kata, biar ellipsis-nya nggak motong tengah kata. */
+function clip(s, n = 96) {
+  const t = String(s || '').trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > n * 0.6 ? cut.slice(0, sp) : cut).replace(/[,;:.]$/, '') + '…';
+}
 /** 2026-11-15 -> "15 Nov 2026" */
 function fmtDate(s) {
   const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -283,8 +291,8 @@ function tileHTML(e, i = 0) {
       <div class="tile-body">
         <h3>${hl(e.title)}</h3>
         ${e.has_hook
-          ? `<p class="tile-hook" title="isyarat hook: frame pertama: ${sig.frame1 ? '✓' : '✗'} · pertanyaan: ${sig.question ? '✓' : '✗'} · gerak: ${sig.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
-          : `${e.preview ? `<p class="tile-hook">${hl(e.preview)}</p>` : '<p class="tile-hook muted">beat belum diisi</p>'}`}
+          ? `<p class="tile-hook" title="isyarat hook: frame pertama: ${sig.frame1 ? '✓' : '✗'} · pertanyaan: ${sig.question ? '✓' : '✗'} · gerak: ${sig.motion ? '✓' : '✗'}">🎣 ${hl(clip(e.hook))}</p>`
+          : `${e.preview ? `<p class="tile-hook">${hl(clip(e.preview))}</p>` : '<p class="tile-hook muted">beat belum diisi</p>'}`}
         ${subChips(e)}
         <div class="tile-foot">${meterHTML(e)}<span class="tdate">${esc(fmtDate(e.date))}</span></div>
       </div>
