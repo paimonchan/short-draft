@@ -1005,6 +1005,33 @@ html[data-look="editorial"] .hero-body { padding: 0; }
 }
 
 /* ============================================================================
+   v4: rapat = satu baris per draf, buat pindai cepat 20 draf sekaligus.
+   Sebelumnya "rapat" malah lebih tinggi dari "lega" (110px vs 93px), itu terbalik.
+   ============================================================================ */
+
+html[data-look="editorial"] .zone2 { margin-bottom: 12px; }
+html[data-look="editorial"] .tile-main {
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  column-gap: 14px; row-gap: 0; padding: 5px 0 6px;
+}
+html[data-look="editorial"] .tile-hook { display: none; }
+html[data-look="editorial"] .tile-pill { grid-column: 1; grid-row: 1; }
+html[data-look="editorial"] .tile-body h3 { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 600; }
+html[data-look="editorial"] .tile-body .sub { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+html[data-look="editorial"] .tile-foot {
+  grid-column: 4; grid-row: 1; justify-self: end;
+  flex-direction: row; align-items: center; gap: 8px; margin: 0;
+}
+html[data-look="editorial"] .tile-foot .meter { min-width: 92px; }
+html[data-look="editorial"] .tile .copybtn { top: 50%; grid-row: 1; width: 28px; height: 28px; }
+
+@media (max-width: 720px) {
+  html[data-look="editorial"] .tile-main { grid-template-columns: 34px minmax(0, 1fr); padding: 5px 0 6px; }
+  html[data-look="editorial"] .tile-body .sub { grid-column: 1 / -1; grid-row: 2; justify-self: start; margin-top: 2px; }
+  html[data-look="editorial"] .tile-pill, html[data-look="editorial"] .tile-foot { display: none; }
+}
+
+/* ============================================================================
    v3: daftar padat. Satu kolom, art jadi chip 64px di kiri, tanpa kotak.
    Sebabnya: versi tile boros ruang (20 draf = 3,06 layar desktop, 7,82 layar HP).
    Warna tetap tenang, sinyal tetap dari warna status.
