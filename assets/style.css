@@ -1005,6 +1005,33 @@ html[data-look="editorial"] .hero-body { padding: 0; }
 }
 
 /* ============================================================================
+   v5: pakai ruang kanan kiri. Baris selebar layar bikin tengahnya kosong,
+   jadi daftarnya dipecah jadi kolom (2-3 kolom di layar lebar) dan kontainer
+   dilebarkan sampai 1600px / 94vw.
+   ============================================================================ */
+
+.wrap { max-width: min(1600px, 94vw); }
+
+.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr));
+  column-gap: 34px;
+}
+.tiles .tile:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+
+html[data-look="editorial"] .tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(620px, 100%), 1fr));
+  column-gap: 30px;
+}
+
+@media (min-width: 1500px) {
+  .tile-body .sub { gap: 8px; }
+}
+
+@media (max-width: 720px) {
+  .tiles, html[data-look="editorial"] .tiles { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+}
+
+/* ============================================================================
    v4: rapat = satu baris per draf, buat pindai cepat 20 draf sekaligus.
    Sebelumnya "rapat" malah lebih tinggi dari "lega" (110px vs 93px), itu terbalik.
    ============================================================================ */
