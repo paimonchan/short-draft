@@ -29,8 +29,26 @@ const esc = (s) =>
 const fmt = (n) => (n ?? 0).toLocaleString('id-ID');
 const stMeta = (s) => STATUS_META[s] || { icon: '•', label: s, hint: '' };
 
-function copy(text, btn) {
+let toastEl = null, toastT = 0;
+
+/** Umpan balik satu titik: penanda kecil di bawah tengah, bukan cuma label tombol. */
+function toast(msg) {
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.className = 'toast';
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastEl);
+  }
+  toastEl.innerHTML = '<span class="tk">✓</span><span>' + esc(msg) + '</span>';
+  toastEl.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toastEl.classList.remove('on'), 1900);
+}
+
+function copy(text, btn, label) {
   const done = () => {
+    toast(label ? 'Tersalin: ' + label : 'Tersalin ke clipboard');
     if (!btn) return;
     const old = btn.dataset.oldText || btn.textContent;
     btn.dataset.oldText = old;
@@ -198,13 +216,34 @@ function posterFor(e, h = 76) {
 
 function posterHTML(e, h = 76, extra = '') {
   const p = posterFor(e, h);
-  return `<div class="poster ${extra} p-${p.pat}" style="width:${p.width}px;height:${h}px;--pa:${p.pal.a};--pb:${p.pal.b}" aria-hidden="true"><span class="mono">${esc(p.mono)}</span><i class="fmt">${esc(p.fmt)}</i></div>`;
+  return `<div class="poster ${extra} p-${p.pat}" style="width:${p.width}px;height:${h}px;--pa:${p.pal.a};--pb:${p.pal.b}" aria-hidden="true"><span class="mono">${esc(p.mono)}</span>${h >= 100 && p.fmt ? `<i class="fmt">${esc(p.fmt)}</i>` : ''}</div>`;
+}
+
+/** Baris meta + meter dipakai bersama baris papan & kartu unggulan, biar konsisten. */
+function subChips(e) {
+  const missing = (e.checks || []).filter((c) => !c.ok).map((c) => c.label.toLowerCase());
+  return `
+        <div class="sub">
+          <span>${e.beats_count} beat</span>
+          ${e.camera_beats ? `<span>🎥 ${e.camera_beats} kamera</span>` : ''}
+          ${e.format ? `<span>${esc(e.format)}</span>` : ''}
+          ${e.duration ? `<span>${esc(String(e.duration))} dtk</span>` : ''}
+          ${e.has_hook ? '' : '<span class="nohook">hook belum ditulis</span>'}
+          ${missing.length ? `<span class="miss" title="metadata belum lengkap: ${esc(missing.join(', '))}">⚠ ${missing.length}</span>` : ''}
+        </div>`;
+}
+
+function meterHTML(e) {
+  const r = e.ready ?? 0;
+  const t = e.ready_total || 9;
+  return `
+        <div class="meter" title="kelengkapan metadata ${r}/${t}">
+          <span class="num">siap ${r}/${t}</span>
+          <span class="track"><i class="${r / t >= 0.75 ? '' : r / t >= 0.5 ? 'mid' : 'low'}" style="width:${Math.round((r / t) * 100)}%"></i></span>
+        </div>`;
 }
 
 function rowHTML(e) {
-  const r = e.ready ?? 0;
-  const t = e.ready_total || 9;
-  const missing = (e.checks || []).filter((c) => !c.ok).map((c) => c.label.toLowerCase());
   const hl = (v) => {
     const s = esc(v);
     if (!FILTER) return s;
@@ -212,7 +251,7 @@ function rowHTML(e) {
     try { return s.replace(new RegExp('(' + q + ')', 'gi'), '<mark>$1</mark>'); } catch (_) { return s; }
   };
   return `
-  <div class="row">
+  <div class="row s-${esc(e.status)}">
     <a class="rowmain" href="#/d/${e.slug}">
       ${posterHTML(e, 76)}
       <div class="t">
@@ -220,20 +259,10 @@ function rowHTML(e) {
         ${e.has_hook
           ? `<p class="logline hook" title="isyarat hook — frame pertama: ${e.hook_signals.frame1 ? '✓' : '✗'} · pertanyaan: ${e.hook_signals.question ? '✓' : '✗'} · gerak: ${e.hook_signals.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
           : `${e.preview ? `<p class="logline">${hl(e.preview)}</p>` : '<p class="logline muted">beat belum diisi</p>'}`}
-        <div class="sub">
-          <span>${e.beats_count} beat</span>
-          ${e.camera_beats ? `<span>🎥 ${e.camera_beats}</span>` : ''}
-          ${e.format ? `<span>${esc(e.format)}</span>` : ''}
-          ${e.duration ? `<span>${esc(String(e.duration))} dtk</span>` : ''}
-          ${e.has_hook ? '' : '<span class="nohook">hook belum ditulis</span>'}
-          ${missing.length ? `<span class="miss" title="metadata belum lengkap: ${esc(missing.join(', '))}">⚠ ${missing.length}</span>` : ''}
-        </div>
+        ${subChips(e)}
       </div>
       <div class="mid">
-        <div class="meter" title="kelengkapan metadata ${r}/${t}">
-          <span class="num">siap ${r}/${t}</span>
-          <span class="track"><i class="${r / t >= 0.75 ? '' : r / t >= 0.5 ? 'mid' : 'low'}" style="width:${Math.round((r / t) * 100)}%"></i></span>
-        </div>
+        ${meterHTML(e)}
         <div class="sub"><span>${esc(e.date || '')}</span></div>
       </div>
       <div class="right">
@@ -258,8 +287,13 @@ function renderHome() {
     .map((s) => fbtn('status', s, `${stMeta(s).icon} ${stMeta(s).label} ${INDEX.statuses[s] || 0}`, F_STATUS === s))
     .join('');
 
+  const clean = !FILTER && !F_STATUS && !F_SERIES && !F_META && !F_HOOK;
+  const featured = clean && entries.length
+    ? [...entries].sort((a, b) => String(b.updated || b.date || '').localeCompare(String(a.updated || a.date || '')))[0]
+    : null;
+  const rest = entries;
   const zones = ZONE_ORDER.map((s) => {
-    const list = entries.filter((e) => e.status === s);
+    const list = rest.filter((e) => e.status === s);
     if (!list.length) return '';
     return `
     <section class="zone card">
@@ -271,6 +305,25 @@ function renderHome() {
     </section>`;
   }).join('');
 
+  const featuredHTML = featured ? `
+    <section class="card featured s-${esc(featured.status)}">
+      ${posterHTML(featured, 132, 'poster-lg')}
+      <div class="fbody">
+        <span class="flabel">draf terbaru</span>
+        <h2>${esc(featured.title)}</h2>
+        ${featured.has_hook
+          ? `<p class="fhook">🎣 ${esc(featured.hook)}</p>`
+          : featured.preview ? `<p class="fhook">${esc(featured.preview)}</p>` : ''}
+        ${subChips(featured)}
+        <div class="fmeta">${meterHTML(featured)}<span class="fdate">${esc(featured.date || '')}</span></div>
+      </div>
+      <div class="fact">
+        <span class="pill ${esc(featured.status)}"><i class="dot"></i>${stMeta(featured.status).icon} ${esc(stMeta(featured.status).label)}</span>
+        <a class="btn primary" href="#/d/${esc(featured.slug)}">Buka draft</a>
+        <button class="btn js-feat-copy" type="button" data-slug="${esc(featured.slug)}">⧉ Salin teks</button>
+      </div>
+    </section>` : '';
+
   const density = document.documentElement.dataset.density === 'compact';
   const shown = entries.reduce((a, e) => a + e.beats_count, 0);
   const metaTodo = INDEX.entries.filter((e) => (e.ready ?? 0) < (e.ready_total || 9)).length;
@@ -280,11 +333,16 @@ function renderHome() {
     <div class="board-head">
       <div>
         <h1>Papan short draft</h1>
-        <p>Draft pendek buat video AI: satu draft cuma beberapa beat + statusnya
-           (📝 draft · 🔧 ongoing · ✅ done · ⚠ = metadata belum lengkap). Klik baris buat baca
-           lengkap &amp; copas teksnya, atau tekan ⧉ buat langsung nyalin satu draft.</p>
-        <p class="hintline">Nambah draft / naik-turunin status: kirim di chat. Web ini cuma baca —
-           isinya datang dari repo.</p>
+        <details class="howto">
+          <summary>cara pakai &amp; arti ikon</summary>
+          <div class="howto-body">
+            <p>Draft pendek buat video AI: satu draft cuma beberapa beat + statusnya
+               (📝 draft · 🔧 ongoing · ✅ done · ⚠ = metadata belum lengkap). Klik baris buat baca
+               lengkap &amp; copas teksnya, atau tekan ⧉ buat langsung nyalin satu draft.</p>
+            <p class="hintline">Nambah draft / naik-turunin status: kirim di chat. Web ini cuma baca —
+               isinya berasal dari repo.</p>
+          </div>
+        </details>
       </div>
       <div class="stats">
         <div class="stat"><b>${totals.shown(entries, INDEX.count)}</b><span>draft tampil</span></div>
@@ -297,17 +355,20 @@ function renderHome() {
 
     <div class="card toolbar">
       <span class="flabel">status</span>
-      ${fbtn('status', '', `semua ${INDEX.count}`, !F_STATUS && !F_META && !F_HOOK)}
-      ${statusChips}
-      ${metaTodo ? `<div class="sep"></div>${fbtn('meta', '1', `⚠ kurang meta ${metaTodo}`, F_META)}` : ''}
-      ${hookTodo ? `<div class="sep"></div>${fbtn('hook', '1', `🎣 hook kosong ${hookTodo}`, F_HOOK)}` : ''}
-      ${INDEX.series.length > 1 ? `<div class="sep"></div><span class="flabel">seri</span>
+      <div class="chiprow">
+        ${fbtn('status', '', `semua ${INDEX.count}`, !F_STATUS && !F_META && !F_HOOK)}
+        ${statusChips}
+        ${metaTodo ? fbtn('meta', '1', `⚠ kurang meta ${metaTodo}`, F_META) : ''}
+        ${hookTodo ? fbtn('hook', '1', `🎣 hook kosong ${hookTodo}`, F_HOOK) : ''}
+      </div>
+      ${INDEX.series.length > 1 ? `<span class="flabel">seri</span>
         ${fbtn('series', '', 'semua', !F_SERIES)}
         ${INDEX.series.slice(0, 4).map((s) => fbtn('series', s, esc(s), F_SERIES === s)).join('')}` : ''}
       <div class="spacer"></div>
       <button class="fbtn js-board-copy" type="button" title="Salin daftar draft (judul + status)">⧉ salin daftar</button>
-      <button class="fbtn js-density" type="button" aria-pressed="${density}" title="Rapatkan / longgarkan (d)">${density ? '◱ rapat' : '◲ normal'}</button>
     </div>
+
+    ${featuredHTML}
 
     ${zones || `<div class="card empty">
       <p><b>Belum ada draft yang cocok.</b></p>
@@ -331,7 +392,15 @@ function renderHome() {
   );
   app.querySelectorAll('.js-density').forEach((b) => b.addEventListener('click', toggleDensity));
   app.querySelectorAll('.js-board-copy').forEach((b) =>
-    b.addEventListener('click', () => copy(boardText(entries), b))
+    b.addEventListener('click', () => copy(boardText(entries), b, 'daftar draft'))
+  );
+  app.querySelectorAll('.js-feat-copy').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const meta = entryBySlug(b.dataset.slug);
+      if (!meta) return;
+      try { const d = await loadData(meta.slug); copy(plainText(meta, d), b, meta.title); }
+      catch (_) { toast('Gagal memuat data draft ini'); }
+    })
   );
   app.querySelectorAll('.js-rowcopy').forEach((b) =>
     b.addEventListener('click', async (ev) => {
@@ -341,7 +410,7 @@ function renderHome() {
       if (!meta) return;
       try {
         const d = await loadData(meta.slug);
-        copy(plainText(meta, d), b);
+        copy(plainText(meta, d), b, meta.title);
       } catch (_) {
         b.textContent = '✕';
         setTimeout(() => { b.textContent = '⧉'; }, 1400);
@@ -488,14 +557,14 @@ async function renderDraft(slug) {
       ${next ? `<a class="btn" href="#/d/${next.slug}">${esc(next.title)} →</a>` : '<span></span>'}
     </nav>`;
 
-  app.querySelectorAll('[data-copy="plain"]').forEach((b) => b.addEventListener('click', () => copy(plainText(e, d), b)));
-  app.querySelectorAll('[data-copy="md"]').forEach((b) => b.addEventListener('click', () => copy(d.raw || '', b)));
+  app.querySelectorAll('[data-copy="plain"]').forEach((b) => b.addEventListener('click', () => copy(plainText(e, d), b, e.title)));
+  app.querySelectorAll('[data-copy="md"]').forEach((b) => b.addEventListener('click', () => copy(d.raw || '', b, e.title + ' (markdown)')));
   app.querySelectorAll('[data-dl="md"]').forEach((b) => b.addEventListener('click', () => download(e.slug + '.md', d.raw || '')));
   app.querySelectorAll('.js-beat').forEach((b) =>
     b.addEventListener('click', (ev) => {
       ev.preventDefault();
       const beat = (d.beats || []).find((x) => String(x.n) === b.dataset.beat);
-      if (beat) copy(beat.text, b);
+      if (beat) copy(beat.text, b, e.title + ' · beat ' + beat.n);
     })
   );
   app.querySelectorAll('.sectnav a[data-jump]').forEach((a) =>
@@ -549,7 +618,7 @@ function toggleDensity() {
   try { localStorage.setItem('sd-density', cur); } catch (_) {}
   document.querySelectorAll('.js-density').forEach((b) => {
     b.setAttribute('aria-pressed', String(cur === 'compact'));
-    b.textContent = cur === 'compact' ? '◱ rapat' : '◲ normal';
+    b.textContent = cur === 'compact' ? '◱ rapat' : '◲ lega';
   });
 }
 
@@ -580,6 +649,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 
 function onScroll() {
+  document.body.classList.toggle('scrolled', window.scrollY > 6);
   if (!progEl) return;
   const h = document.documentElement.scrollHeight - window.innerHeight;
   progEl.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0';
@@ -599,7 +669,7 @@ try {
   const compact = document.documentElement.dataset.density === 'compact';
   document.querySelectorAll('.js-density').forEach((b) => {
     b.setAttribute('aria-pressed', String(compact));
-    b.textContent = compact ? '◱ rapat' : '◲ normal';
+    b.textContent = compact ? '◱ rapat' : '◲ lega';
   });
 })();
 

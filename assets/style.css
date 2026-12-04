@@ -574,3 +574,211 @@ footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; align-items: cent
 .chip.sig.ok b { color: var(--good); }
 .chip.sig.no { border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 10%, transparent); }
 .chip.sig.no b { color: var(--warn); }
+
+/* ============================================================================
+   Design pass 2026-11-15 — hierarki, kenyamanan baca, target sentuh.
+   Aturan yang dipegang: semua warna dari token (nggak ada hex baru di komponen),
+   tanpa glow blob, transisi seragam 180ms, prefers-reduced-motion tetap dihormati
+   (aturan global di atas), dan tiap teks yang membawa informasi minimal 12px.
+   ============================================================================ */
+
+:root {
+  /* skala tipografi: 12 / 12.5 / 14 / 15.5 / 16.5 / 21 / 27 */
+  --fs-1: 12px;
+  --fs-2: 12.5px;
+  --fs-3: 14px;
+  --fs-4: 15.5px;
+  --fs-5: 16.5px;
+  --fs-6: 21px;
+  --fs-7: 27px;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --t: 180ms;
+  --shadow-stuck: 0 12px 28px -20px rgba(0, 0, 0, .8);
+}
+
+/* ---- tipografi: naikkan yang di bawah 12px, longgarkan ritme ---- */
+
+body { font-size: var(--fs-4); line-height: 1.6; }
+
+.board-head h1 { font-size: var(--fs-7); text-wrap: balance; }
+.board-head .stat b { font-size: var(--fs-6); }
+.board-head .stat span { font-size: var(--fs-1); letter-spacing: .04em; }
+
+.row .t h3 { font-size: var(--fs-5); text-wrap: balance; }
+.row .logline, .row .logline.hook { font-size: var(--fs-3); line-height: 1.55; }
+.row .sub { font-size: var(--fs-1); gap: 10px; }
+
+.chip { height: 25px; font-size: var(--fs-2); }
+.chip b { font-size: var(--fs-1); }
+.chip code { font-size: var(--fs-2); }
+.pill { height: 24px; font-size: var(--fs-2); }
+.meter .num { font-size: var(--fs-1); }
+.fbtn { height: 34px; padding: 0 13px; font-size: var(--fs-2); }
+.toolbar .flabel, .zone-head .count, .tl-scale, .seg .sc,
+.rail-list a .n, .rail-list a .w, .ready-row .lbl small { font-size: var(--fs-1); }
+.zone-head h2 { font-size: var(--fs-2); }
+.tlseg span { font-size: var(--fs-1); }
+.crumbs { font-size: var(--fs-2); }
+footer.site { font-size: var(--fs-1); }
+.board-head p { font-size: 13.5px; }
+.hintline { font-size: var(--fs-2) !important; }
+
+.prose, .notes, .hooktext, .desk-head .logline { text-wrap: pretty; }
+
+/* ---- papan: rel status biar kebaca tanpa baca, hover yang lembut ---- */
+
+.row {
+  position: relative; border-left: 3px solid transparent;
+  transition: background var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.row.s-draft { border-left-color: color-mix(in srgb, var(--warn) 65%, transparent); }
+.row.s-ongoing { border-left-color: color-mix(in srgb, var(--info) 65%, transparent); }
+.row.s-done { border-left-color: color-mix(in srgb, var(--good) 50%, transparent); }
+.row:hover, .row:has(.rowmain:focus-visible) { background: var(--panel-2); border-left-color: var(--accent); }
+
+.zone-head {
+  position: sticky; top: 56px; z-index: 5;
+  padding: 9px 2px; background: color-mix(in srgb, var(--panel) 93%, transparent);
+  backdrop-filter: blur(8px);
+}
+.zone-head h2 { font-weight: 650; }
+
+/* topbar dapat bayangan begitu halaman discroll (petunjuk kedalaman, bukan hiasan) */
+body.scrolled .topbar { box-shadow: var(--shadow-stuck); }
+
+/* ---- draft unggulan: draf paling baru, biar ada satu titik masuk yang jelas ---- */
+
+.featured {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center;
+  padding: 18px 20px; margin-bottom: 18px;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, var(--panel)) 0%, var(--panel) 60%);
+}
+.featured .fbody { min-width: 0; }
+.featured .flabel { font: 600 var(--fs-1) var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.featured h2 { margin: 7px 0 6px; font-size: 24px; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.featured .fhook {
+  margin: 0 0 11px; font: var(--fs-5)/1.6 var(--serif); color: var(--text-2); max-width: 80ch;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.featured .fsub { display: flex; gap: 12px; flex-wrap: wrap; font-size: var(--fs-1); color: var(--muted); }
+.featured .fact { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.featured .fact .btn { justify-content: center; }
+@media (max-width: 860px) {
+  .featured { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 14px 15px; }
+  .featured h2 { font-size: 20px; }
+  .featured .poster { height: 104px !important; }
+  .featured .fhook { -webkit-line-clamp: 4; font-size: 15px; }
+  .featured .fact { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .featured .fact .btn { flex: 1 1 auto; }
+}
+
+/* ---- bagian hook jadi pull-quote (blok paling penting di halaman draft) ---- */
+
+#sect-hook .hooktext {
+  border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0;
+  padding: 9px 0 9px 14px; background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+#sect-hook .hooktext.muted { border-left-color: var(--line-2); background: none; }
+
+.desk-head h1 { font-size: var(--fs-7); text-wrap: balance; }
+.desk-head .logline { font-size: var(--fs-5); }
+.beat .bt { font-size: var(--fs-4); line-height: 1.6; }
+.sect-head h2 { font-size: var(--fs-4); }
+
+/* nav bagian nempel di desktop (di HP ruangnya lebih berharga) */
+@media (min-width: 981px) {
+  .sectnav {
+    position: sticky; top: 56px; z-index: 6; padding: 9px 0;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px);
+  }
+}
+
+/* ---- feedback copas: satu toast, bukan cuma label tombol ---- */
+
+.toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 50;
+  display: flex; align-items: center; gap: 9px; max-width: min(92vw, 480px);
+  padding: 11px 16px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(10px);
+  box-shadow: var(--shadow); font-size: var(--fs-2); color: var(--text);
+  opacity: 0; transform: translate(-50%, 12px); pointer-events: none;
+  transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast .tk { color: var(--good); font-weight: 700; }
+
+/* ---- target sentuh: 44px di perangkat sentuh, tetap rapat di desktop ---- */
+
+@media (pointer: coarse) {
+  .fbtn, .btn, .iconbtn, .sectnav a { min-height: 44px; }
+  .fbtn { padding: 0 15px; }
+  .iconbtn { padding: 0 14px; }
+  .sectnav a { padding: 11px 14px; }
+  .search input { height: 44px; padding: 0 40px; }
+  .copybtn, .row .js-rowcopy { width: 44px; height: 44px; }
+  .seg > summary { padding: 13px 12px; }
+  .rail-list a { padding: 9px 8px; }
+  .pager .btn { min-height: 44px; }
+}
+
+@media (max-width: 720px) {
+  .zone-head { top: 0; }
+  .board-head .stats { gap: 14px; }
+  .row:hover { background: none; border-left-color: transparent; }
+  .row.s-draft { border-left-color: color-mix(in srgb, var(--warn) 65%, transparent); }
+  .row.s-ongoing { border-left-color: color-mix(in srgb, var(--info) 65%, transparent); }
+  .row.s-done { border-left-color: color-mix(in srgb, var(--good) 50%, transparent); }
+}
+
+/* ============================================================================
+   Design pass bagian 2 — konsistensi kartu unggulan, chrome HP dipadatkan,
+   sisa teks di bawah 12px dihabiskan (sisa hanya label dekoratif poster).
+   ============================================================================ */
+
+/* penjelasan papan: tampil normal di desktop, bisa dilipat di HP */
+.howto > summary { display: none; }
+.howto-body > p { margin: 0 0 6px; color: var(--muted); max-width: 66ch; font-size: 13.5px; }
+.howto-body .hintline { margin-top: 7px !important; }
+
+/* kartu unggulan pakai komponen yang sama dengan baris papan */
+.featured.s-draft { border-left-color: color-mix(in srgb, var(--warn) 80%, transparent); }
+.featured.s-ongoing { border-left-color: color-mix(in srgb, var(--info) 80%, transparent); }
+.featured.s-done { border-left-color: color-mix(in srgb, var(--good) 70%, transparent); }
+.featured .fmeta { display: flex; align-items: center; gap: 12px; margin-top: 9px; }
+.featured .fmeta .meter { flex: 1 1 auto; max-width: 220px; }
+.featured .fdate { font: 500 var(--fs-1) var(--mono); color: var(--muted); }
+.featured .fact .pill { align-self: center; }
+
+.chiprow { display: contents; }
+
+.poster .fmt { font-size: var(--fs-1); }
+.poster-lg .fmt { font-size: var(--fs-2); }
+.brand small { font-size: var(--fs-1); }
+.search kbd { font-size: var(--fs-1); }
+.footrepo { font-size: var(--fs-1); }
+@media (pointer: coarse) { .footrepo { padding: 12px 0; } }
+
+@media (max-width: 720px) {
+  .howto { margin: 4px 0 0; }
+  .howto > summary {
+    display: inline-flex; align-items: center; gap: 7px; list-style: none;
+    padding: 7px 0; font-size: var(--fs-2); color: var(--muted);
+  }
+  .howto > summary::-webkit-details-marker { display: none; }
+  .howto > summary::after { content: '▾'; font-size: 10px; color: var(--accent); }
+  .howto[open] > summary::after { content: '▴'; }
+  .howto:not([open]) > .howto-body { display: none; }
+
+  /* 5 angka jadi 3 di HP: ongoing & done sudah kebaca di chip filter */
+  .board-head .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; width: 100%; margin-top: 10px; }
+  .board-head .stat:nth-child(4), .board-head .stat:nth-child(5) { display: none; }
+
+  /* filter jadi satu baris geser, bukan empat baris */
+  .chiprow { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; width: 100%; padding: 2px 0 4px; scrollbar-width: none; }
+  .chiprow::-webkit-scrollbar { display: none; }
+  .chiprow .fbtn { flex: 0 0 auto; }
+  .toolbar { padding: 9px 11px; gap: 8px; }
+  .toolbar .spacer { display: none; }
+  .toolbar .js-board-copy { flex: 1 1 100%; justify-content: center; }
+}
