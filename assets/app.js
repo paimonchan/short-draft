@@ -243,6 +243,56 @@ function meterHTML(e) {
         </div>`;
 }
 
+/** Art poster CSS: susunan geometris + pola + grain + vignette, deterministik dari slug. */
+function artHTML(e, cls = '', i = null) {
+  const k = hash32(String(e.slug || e.title || 'x'));
+  const pal = PALETTES[k % PALETTES.length];
+  const pat = PATTERNS[(k >>> 3) % PATTERNS.length];
+  const last = String(e.title || '?').trim().split(/\s+/).pop() || '?';
+  const w = last.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  const mark = w.length >= 2 ? w.slice(0, 10) : String(e.slug || 'x').slice(0, 2).toUpperCase();
+  const idx = i === null ? '' : `<span class="idx">${String(i + 1).padStart(2, '0')}</span>`;
+  const v = k % 4;
+  return `<div class="art p-${pat} v${v} ${cls}" style="--pa:${pal.a};--pb:${pal.b}" aria-hidden="true">`
+    + '<i class="disc"></i><i class="horizon"></i><i class="vign"></i><i class="frame"></i>'
+    + `<span class="word">${esc(mark)}</span>${idx}</div>`;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+/** 2026-11-15 -> "15 Nov 2026" */
+function fmtDate(s) {
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(s || '');
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1] || m[2]} ${m[1]}`;
+}
+
+/** Satu draft = satu tile (poster di atas, isi di bawah). */
+function tileHTML(e, i = 0) {
+  const hl = (v) => {
+    const s = esc(v);
+    if (!FILTER) return s;
+    const q = FILTER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try { return s.replace(new RegExp('(' + q + ')', 'gi'), '<mark>$1</mark>'); } catch (_) { return s; }
+  };
+  const sig = e.hook_signals || {};
+  return `
+  <article class="tile s-${esc(e.status)}" style="--i:${Math.min(i, 12)}">
+    <a class="tile-main" href="#/d/${esc(e.slug)}">
+      ${artHTML(e, 'art-tile', i)}
+      <span class="pill ${esc(e.status)} tile-pill"><i class="dot"></i>${stMeta(e.status).icon} ${esc(stMeta(e.status).label)}</span>
+      <div class="tile-body">
+        <h3>${hl(e.title)}</h3>
+        ${e.has_hook
+          ? `<p class="tile-hook" title="isyarat hook — frame pertama: ${sig.frame1 ? '✓' : '✗'} · pertanyaan: ${sig.question ? '✓' : '✗'} · gerak: ${sig.motion ? '✓' : '✗'}">🎣 ${hl(e.hook)}</p>`
+          : `${e.preview ? `<p class="tile-hook">${hl(e.preview)}</p>` : '<p class="tile-hook muted">beat belum diisi</p>'}`}
+        ${subChips(e)}
+        <div class="tile-foot">${meterHTML(e)}<span class="tdate">${esc(fmtDate(e.date))}</span></div>
+      </div>
+    </a>
+    <button class="copybtn js-rowcopy" type="button" data-slug="${esc(e.slug)}" title="Salin teks draft ini (judul + beat)" aria-label="Salin teks ${esc(e.title)}">⧉</button>
+  </article>`;
+}
+
 function rowHTML(e) {
   const hl = (v) => {
     const s = esc(v);
@@ -292,36 +342,37 @@ function renderHome() {
     ? [...entries].sort((a, b) => String(b.updated || b.date || '').localeCompare(String(a.updated || a.date || '')))[0]
     : null;
   const rest = entries;
+  let seq = 0;
   const zones = ZONE_ORDER.map((s) => {
     const list = rest.filter((e) => e.status === s);
     if (!list.length) return '';
     return `
-    <section class="zone card">
-      <div class="zone-head zone-${s}">
+    <section class="zone2 zone-${s}">
+      <div class="zone2-head">
         <h2>${stMeta(s).icon} ${esc(stMeta(s).label)}</h2>
         <span class="count">${list.length}</span>
+        <span class="rule"></span>
       </div>
-      ${list.map(rowHTML).join('')}
+      <div class="tiles">${list.map((e) => tileHTML(e, seq++)).join('')}</div>
     </section>`;
   }).join('');
 
   const featuredHTML = featured ? `
-    <section class="card featured s-${esc(featured.status)}">
-      ${posterHTML(featured, 132, 'poster-lg')}
-      <div class="fbody">
-        <span class="flabel">draf terbaru</span>
+    <section class="card hero s-${esc(featured.status)}">
+      <div class="hero-body">
+        <span class="k">paling baru · ${stMeta(featured.status).icon} ${esc(stMeta(featured.status).label)}</span>
         <h2>${esc(featured.title)}</h2>
-        ${featured.has_hook
-          ? `<p class="fhook">🎣 ${esc(featured.hook)}</p>`
-          : featured.preview ? `<p class="fhook">${esc(featured.preview)}</p>` : ''}
+        ${featured.has_hook ? `<p class="lead">🎣 ${esc(featured.hook)}</p>`
+          : featured.preview ? `<p class="lead">${esc(featured.preview)}</p>` : ''}
         ${subChips(featured)}
-        <div class="fmeta">${meterHTML(featured)}<span class="fdate">${esc(featured.date || '')}</span></div>
+        <div class="hero-foot">
+          <span class="fdate">${esc(fmtDate(featured.date))}</span>
+          ${meterHTML(featured)}
+          <a class="btn primary" href="#/d/${esc(featured.slug)}">Buka draft</a>
+          <button class="btn js-feat-copy" type="button" data-slug="${esc(featured.slug)}">⧉ Salin teks</button>
+        </div>
       </div>
-      <div class="fact">
-        <span class="pill ${esc(featured.status)}"><i class="dot"></i>${stMeta(featured.status).icon} ${esc(stMeta(featured.status).label)}</span>
-        <a class="btn primary" href="#/d/${esc(featured.slug)}">Buka draft</a>
-        <button class="btn js-feat-copy" type="button" data-slug="${esc(featured.slug)}">⧉ Salin teks</button>
-      </div>
+      <div class="hero-art">${artHTML(featured, 'art-hero')}</div>
     </section>` : '';
 
   const density = document.documentElement.dataset.density === 'compact';
