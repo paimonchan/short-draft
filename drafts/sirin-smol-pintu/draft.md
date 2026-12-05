@@ -1,8 +1,8 @@
 ---
 title: "Sirin smol and pintu"
-status: "draft"
+status: "done"
 date: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-05"
 series: "Cha Sirin smol"
 format: "9:16"
 setting: "Rumah Sirin (lorong depan pintu, lantai kayu)"
