@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 21:08",
+ "generated": "2026-12-05 21:09",
  "repo": "paimonchan/short-draft",
  "count": 20,
  "beats": 115,
@@ -338,7 +338,7 @@
    "date": "2026-11-15",
    "updated": "2026-12-05",
    "series": "Cha Sirin smol",
-   "lane": "",
+   "lane": "cha_sirin_pintu_01",
    "format": "9:16",
    "duration": 15,
    "setting": "Rumah Sirin (lorong depan pintu, lantai kayu)",
@@ -405,7 +405,7 @@
    "preview": "POV sudah ada di atas dan sedikit di depan sirin sejak frame pertama: kamera adalah orang yang lebih tinggi yang berjalan MUNDUR di depannya, menunduk sekitar lima puluh derajat; s",
    "has_notes": true,
    "has_frontmatter": true,
-   "ready": 7,
+   "ready": 8,
    "ready_total": 8,
    "checks": [
     {
@@ -461,8 +461,8 @@
      "id": "lane",
      "label": "Lane produksi",
      "note": "nama lane di repo produksi, kalau ada",
-     "ok": false,
-     "value": "-"
+     "ok": true,
+     "value": "cha_sirin_pintu_01"
     }
    ],
    "path": "drafts/sirin-smol-pintu/draft.md",
